@@ -58,6 +58,7 @@ function renderRoute(moveFocus = false) {
   const isPlayground = route === 'san-choi-an-toan-so'
   const isDirectory = route === 'dia-chi-so-an-toan'
   const isMemory = route === 'goc-ghi-nho'
+  if (isMemory) { location.href = 'memory-original.html'; return }
   const memoryPage = document.querySelector('#memory-page')
   const experience = document.querySelector('#experience')
   const playground = document.querySelector('#playground')
