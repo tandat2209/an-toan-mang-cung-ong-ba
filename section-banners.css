@@ -1,0 +1,15 @@
+.experience,.playground{padding-top:16px;max-width:1200px}
+.experience-top{justify-content:flex-end;min-height:48px}
+.experience:has(.experience-intro) .experience-top .experience-back,.playground > .experience-back{display:none}
+.experience-intro,.playground-intro{box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;min-height:328px;padding:35px 60% 35px 37px!important;margin:12px auto 20px!important;max-width:1300px!important;border:1px solid #e6d6bd;border-radius:29px;text-align:left!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#f8ebd7;box-shadow:0 13px 36px #58452418}
+.playground-intro{background:#e6f1e6;border-color:#c9ddc7;margin-top:8px!important}
+.experience-intro::before,.playground-intro::before{content:'';position:absolute;z-index:-2;inset:0 0 0 41%;background:url('assets/memory-original/family-scene.webp') center center/cover no-repeat}
+.playground-intro::before{background-image:url('assets/san-choi-gia-dinh.png');background-size:cover;background-position:center 25%}
+.experience-intro::after,.playground-intro::after{content:'';position:absolute;z-index:-1;inset:0 0 0 41%;background:linear-gradient(90deg,#f8ebd7 0%,transparent 15%);pointer-events:none}
+.playground-intro::after{background:linear-gradient(90deg,#e6f1e6 0%,transparent 15%)}
+.experience-intro .eyebrow,.playground-intro .eyebrow{display:none}
+.experience-intro h1,.playground-intro h1{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:clamp(38px,5vw,58px);letter-spacing:-1.6px;line-height:1.1;color:#455736;margin:0 0 15px!important;text-align:left!important}
+.experience-intro p,.playground-intro p{font-size:21px;line-height:1.5;color:#5b5844;margin:0!important;text-align:left!important;max-width:360px}
+.playground-intro[hidden]{display:none!important}
+@media(max-width:700px){.experience-intro,.playground-intro{min-height:260px;padding:28px 56% 28px 25px!important}.experience-intro h1,.playground-intro h1{font-size:38px}.experience-intro p,.playground-intro p{font-size:18px}}
+@media(max-width:550px){.experience-intro,.playground-intro{display:block;min-height:0;padding:23px 20px 0!important}.experience-intro::before,.playground-intro::before{position:relative;display:block;inset:auto;margin:16px -20px 0;width:calc(100% + 40px);aspect-ratio:16/9;background-position:center}.experience-intro::after,.playground-intro::after{display:none}.experience-intro h1,.playground-intro h1{font-size:36px}.experience-intro p,.playground-intro p{max-width:none}}
