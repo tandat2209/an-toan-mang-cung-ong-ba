@@ -57,16 +57,17 @@ function renderRoute(moveFocus = false) {
   const isExperience = route === 'cung-trai-nghiem'
   const isPlayground = route === 'san-choi-an-toan-so'
   const isDirectory = route === 'dia-chi-so-an-toan'
+  const isMemory = route === 'goc-ghi-nho'
+  const memoryPage = document.querySelector('#memory-page')
   const experience = document.querySelector('#experience')
   const playground = document.querySelector('#playground')
   const directory = document.querySelector('#directory')
-  const directoryFrame = document.querySelector('#directory-embed')
   home.hidden = Boolean(title)
-  placeholder.hidden = !title || isExperience || isPlayground || isDirectory
+  placeholder.hidden = !title || isExperience || isPlayground || isDirectory || isMemory
   experience.hidden = !isExperience
   playground.hidden = !isPlayground
   directory.hidden = !isDirectory
-  if (isDirectory && !directoryFrame.hasAttribute('src')) directoryFrame.src = directoryFrame.dataset.src
+  memoryPage.hidden = !isMemory
   heading.textContent = title ?? ''
   document.title = title ? title + ' · ' + siteTitle : siteTitle
   document.querySelectorAll('nav a').forEach(link => {
@@ -81,7 +82,7 @@ function renderRoute(moveFocus = false) {
     topics.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' })
   } else if (moveFocus && route !== 'main') {
     window.scrollTo(0, 0)
-    ;(isExperience ? experience.querySelector('h1') : isPlayground ? playground.querySelector('h1') : isDirectory ? directory.querySelector('h1') : title ? heading : home.querySelector('h1'))?.focus({ preventScroll: true })
+    ;(isExperience ? experience.querySelector('h1') : isPlayground ? playground.querySelector('h1') : isDirectory ? directory.querySelector('h1') : isMemory ? memoryPage.querySelector('h1') : title ? heading : home.querySelector('h1'))?.focus({ preventScroll: true })
   }
 }
 
