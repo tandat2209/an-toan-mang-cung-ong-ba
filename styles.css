@@ -58,8 +58,7 @@ nav a[aria-current="page"]::after { content: ""; position: absolute; height: 2px
 .hero-figure { position: absolute; top: 50%; right: 0; width: var(--scene-width); transform: translateY(-50%); }
 .media { position: relative; aspect-ratio: 16 / 9; }
 .media img, .media video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.media video { visibility: hidden; }
-.media.is-playing video { visibility: visible; }
+.media video { visibility: visible; }
 .media { mask-image: linear-gradient(90deg, transparent, #0002 2%, #0008 4%, #000d 6%, #000 9%); }
 .media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 40% 32% at 0% 66%, #f8eddbe8, #f8eddbac 36%, #f8eddb36 73%, transparent 100%); }
 .hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: clamp(25px, 6vw, 94px); z-index: 1; background: linear-gradient(0deg,var(--paper),transparent); pointer-events: none; }

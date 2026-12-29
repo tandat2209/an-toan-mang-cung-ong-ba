@@ -17,12 +17,14 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const siteTitle = document.title
 let pausedByVisitor = false
 
-function playVideo() {
-  if (home.hidden || reducedMotion.matches || pausedByVisitor) return
+function playVideo(manual = false) {
+  if (home.hidden || (reducedMotion.matches && !manual) || pausedByVisitor) return
+  video.muted = true
   if (!video.hasAttribute('src')) video.src = video.dataset.src
   video.play().catch(() => {
     media.classList.remove('is-playing')
-    toggle.hidden = true
+    toggle.textContent = 'Phát video'
+    toggle.hidden = false
   })
 }
 
@@ -33,6 +35,7 @@ video.addEventListener('playing', () => {
 })
 video.addEventListener('pause', () => {
   toggle.textContent = 'Phát video'
+  if (!home.hidden && !document.hidden && video.hasAttribute('src')) toggle.hidden = false
 })
 video.addEventListener('error', () => {
   media.classList.remove('is-playing')
@@ -41,14 +44,18 @@ video.addEventListener('error', () => {
 toggle.addEventListener('click', () => {
   pausedByVisitor = !video.paused
   if (pausedByVisitor) video.pause()
-  else playVideo()
+  else playVideo(true)
 })
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
     video.pause()
     media.classList.remove('is-playing')
-    toggle.hidden = true
+    toggle.textContent = 'Phát video'
+    toggle.hidden = false
   } else playVideo()
+})
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !pausedByVisitor) playVideo()
 })
 
 function renderRoute(moveFocus = false) {
@@ -77,6 +84,7 @@ function renderRoute(moveFocus = false) {
     else link.removeAttribute('aria-current')
   })
   if (title) video.pause()
+  else if (reducedMotion.matches) { toggle.textContent = 'Phát video'; toggle.hidden = false }
   else playVideo()
   if (route === 'cac-muc') {
     const topics = document.querySelector('#cac-muc')
