@@ -69,7 +69,7 @@ dialog{background:#fffaf1;color:#3e4d36;box-shadow:0 30px 80px #493c3155}.close{
 @media(max-width:700px){.interactive-grid{grid-template-columns:1fr;gap:14px}.interactive-grid>button:only-child{max-width:none}.flip-face{padding:17px 18px;gap:10px}.flip-face strong{font-size:21px}.flip-detail{font-size:17px}.love-copy>strong{font-size:22px}.love-message{font-size:17px}.love-card .love-art{max-height:none}}
 @media(prefers-reduced-motion:reduce){.flip-inner{transition:none!important}}
 @media print{.love-detail{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.love-detail .love-art,.love-detail *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style><link rel="stylesheet" href="memory-original-layout.css?v=20261229-1"><link rel="stylesheet" href="assets/400.css"><link rel="stylesheet" href="assets/600.css"><link rel="stylesheet" href="assets/700.css"></head><body>
+</style><link rel="stylesheet" href="memory-original-layout.css?v=20261229-video"><link rel="stylesheet" href="assets/400.css"><link rel="stylesheet" href="assets/600.css"><link rel="stylesheet" href="assets/700.css"></head><body>
 <header class="main-header"><div class="main-top"><a class="main-brand" href="index.html#trang-chu"><span class="main-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/></svg></span>Cùng ông bà an toàn trên mạng</a><div class="main-nav"><a href="index.html#trang-chu">Trang chủ</a><a href="index.html#cung-trai-nghiem">Cùng trải nghiệm</a><a class="active" href="memory-original.html">Góc ghi nhớ</a><a href="index.html#san-choi-an-toan-so">Sân chơi an toàn số</a><a href="index.html#dia-chi-so-an-toan">Địa chỉ số an toàn</a></div></div></header>
 <main class="wrap" id="goc-ghi-nho"><section class="hero"><div><h1>Góc ghi nhớ</h1><p>Thêm một phút kiểm chứng – Thêm bình an cho cả gia đình.</p></div><span class="hero-art" aria-hidden="true"></span><i class="bubble one"></i><i class="bubble two"></i><i class="bubble three"></i></section>
 <div class="topic-heading"><h2>Chọn chủ đề muốn tìm hiểu</h2></div>
@@ -150,4 +150,4 @@ document.querySelectorAll('[data-love]').forEach(b=>b.onclick=()=>{
 });
 document.querySelectorAll('[data-poster]').forEach(b=>b.onclick=()=>openDetail(posters[Number(b.dataset.poster)].html));
 document.querySelector('#close').onclick=()=>modal.close();document.querySelector('#print').onclick=()=>window.print();modal.addEventListener('close',()=>previous?.focus());modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}})
-</script><script src="memory-original-layout.js"></script></body></html>
+</script><script src="memory-original-layout.js?v=20261229-video"></script></body></html>
