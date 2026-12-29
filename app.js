@@ -20,7 +20,6 @@ let pausedByVisitor = false
 function playVideo(manual = false) {
   if (home.hidden || (reducedMotion.matches && !manual) || pausedByVisitor) return
   video.muted = true
-  if (!video.hasAttribute('src')) video.src = video.dataset.src
   video.play().catch(() => {
     media.classList.remove('is-playing')
     toggle.textContent = 'Phát video'
@@ -84,7 +83,7 @@ function renderRoute(moveFocus = false) {
     else link.removeAttribute('aria-current')
   })
   if (title) video.pause()
-  else if (reducedMotion.matches) { toggle.textContent = 'Phát video'; toggle.hidden = false }
+  else if (reducedMotion.matches) { video.pause(); toggle.textContent = 'Phát video'; toggle.hidden = false }
   else playVideo()
   if (route === 'cac-muc') {
     const topics = document.querySelector('#cac-muc')
