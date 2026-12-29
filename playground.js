@@ -1,7 +1,8 @@
 const playgroundGames = {
  match: { title:'Ghép đôi an toàn', description:'Cùng tìm cách xử lý phù hợp với mỗi tình huống nhé!', url:'https://ghep-doi-an-toan-so.orderlycandy64.chatgpt.site/' },
  memory: { title:'Lật thẻ – Ghi nhớ an toàn', description:'Lật hai thẻ giống nhau và cùng ghi nhớ những điều an toàn.', url:'https://lat-the-ghi-nho-an-toan.orderlycandy64.chatgpt.site/' },
- sort: { title:'Kéo thả – Chọn hành động an toàn', description:'Cùng chọn đâu là hành động an toàn hoặc không an toàn.', url:'https://keo-tha-chon-an-toan.orderlycandy64.chatgpt.site/' }
+ sort: { title:'Kéo thả – Chọn hành động an toàn', description:'Cùng chọn đâu là hành động an toàn hoặc không an toàn.', url:'https://keo-tha-chon-an-toan.orderlycandy64.chatgpt.site/' },
+ eggs: { title:'Bắn trứng – Phá bẫy số', description:'Tìm tình huống và chọn giải pháp an toàn để phá bẫy.', url:'https://ban-trung-pha-bay-so.orderlycandy64.chatgpt.site/' }
 }
 const playgroundList = document.querySelector('#game-list')
 const playgroundDetail = document.querySelector('#game-detail')
