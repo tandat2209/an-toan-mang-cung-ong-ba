@@ -9,8 +9,13 @@ const playgroundDetail = document.querySelector('#game-detail')
 const playgroundFrame = document.querySelector('#safety-game')
 const playgroundIntro = document.querySelector('.playground-intro')
 let lastPlaygroundButton = null
+function sizeEggGame() {
+ const height = Math.max(1, playgroundFrame.closest('.playground-frame').clientHeight)
+ playgroundDetail.style.setProperty('--egg-scale', Math.min(1, height / 660))
+}
 function showGameList(focus=false) {
  playgroundDetail.hidden=true
+ playgroundDetail.classList.remove('egg-game-detail')
  playgroundList.hidden=false
  playgroundIntro.hidden=false
  playgroundFrame.removeAttribute('src')
@@ -18,6 +23,7 @@ function showGameList(focus=false) {
 }
 function openPlaygroundGame(id, source) {
  const game=playgroundGames[id];if(!game)return
+ playgroundDetail.classList.toggle('egg-game-detail', id === 'eggs')
  lastPlaygroundButton=source
  document.querySelector('#game-title').textContent=game.title
  document.querySelector('#game-description').textContent=game.description
@@ -27,10 +33,12 @@ function openPlaygroundGame(id, source) {
  playgroundList.hidden=true
  playgroundIntro.hidden=true
  playgroundDetail.hidden=false
- window.scrollTo(0,0)
+ if (id === 'eggs') sizeEggGame()
+ else window.scrollTo(0,0)
  document.querySelector('#game-title').focus({preventScroll:true})
 }
 playgroundList.addEventListener('click',event=>{const button=event.target.closest('[data-play-game]');if(button)openPlaygroundGame(button.dataset.playGame,button)})
+window.addEventListener('resize', () => { if (playgroundDetail.classList.contains('egg-game-detail')) sizeEggGame() })
 document.querySelector('#game-return').addEventListener('click',()=>showGameList(true))
 window.addEventListener('hashchange',()=>{if(location.hash==='#san-choi-an-toan-so')showGameList();else if(playgroundFrame.hasAttribute('src'))playgroundFrame.removeAttribute('src')})
 document.querySelectorAll('a[href="#san-choi-an-toan-so"]').forEach(link=>link.addEventListener('click',()=>{if(location.hash==='#san-choi-an-toan-so')showGameList(true)}))
